@@ -14,13 +14,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-release:
+  build-linux:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -32,10 +30,77 @@ jobs:
         run: npm ci
 
       - name: Set internal update version
+        shell: bash
         run: npm version --no-git-tag-version --allow-same-version "0.1.${GITHUB_RUN_NUMBER}"
 
-      - name: Build Windows and Linux installers
-        run: npm run dist
+      - name: Build AppImage
+        run: npm run dist:linux
+
+      - name: Upload Linux build files
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-build
+          path: |
+            dist/YouTube-Music-Mod.AppImage
+            dist/latest-linux.yml
+          if-no-files-found: error
+          retention-days: 1
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set internal update version
+        shell: bash
+        run: npm version --no-git-tag-version --allow-same-version "0.1.${GITHUB_RUN_NUMBER}"
+
+      - name: Build Windows installer
+        run: npm run dist:win
+
+      - name: Upload Windows build files
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-build
+          path: |
+            dist/YouTube-Music-Mod-Setup.exe
+            dist/YouTube-Music-Mod-Setup.exe.blockmap
+            dist/latest.yml
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs:
+      - build-linux
+      - build-windows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download Linux build files
+        uses: actions/download-artifact@v8
+        with:
+          name: linux-build
+          path: release-assets
+
+      - name: Download Windows build files
+        uses: actions/download-artifact@v8
+        with:
+          name: windows-build
+          path: release-assets
 
       - name: Publish installers and update metadata
         env:
@@ -60,10 +125,10 @@ jobs:
           fi
 
           gh release upload Release \
-            dist/YouTube-Music-Mod-Setup.exe \
-            dist/YouTube-Music-Mod-Setup.exe.blockmap \
-            dist/YouTube-Music-Mod.AppImage \
-            dist/latest.yml \
-            dist/latest-linux.yml \
+            release-assets/YouTube-Music-Mod-Setup.exe \
+            release-assets/YouTube-Music-Mod-Setup.exe.blockmap \
+            release-assets/YouTube-Music-Mod.AppImage \
+            release-assets/latest.yml \
+            release-assets/latest-linux.yml \
             --repo "$GITHUB_REPOSITORY" \
             --clobber
