@@ -210,7 +210,6 @@ function createMainWindow() {
     autoHideMenuBar: true,
     show: false,
     titleBarStyle: 'hidden',
-    ...(process.platform === 'darwin' ? {} : { titleBarOverlay: true }),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
