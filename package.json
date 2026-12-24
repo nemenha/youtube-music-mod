@@ -1,0 +1,77 @@
+{
+  "name": "youtube-music-mod",
+  "productName": "YouTube Music Mod",
+  "desktopName": "youtube-music-mod",
+  "version": "0.1.0",
+  "description": "An unofficial desktop wrapper for the official YouTube Music website.",
+  "main": "src/main.js",
+  "author": "YouTube Music Mod contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage",
+    "dist:win": "electron-builder --win nsis",
+    "dist": "npm run dist:linux && npm run dist:win"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "@xhayper/discord-rpc": "^1.5.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.youtubemusicmod.desktop",
+    "productName": "YouTube Music Mod",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "app-icon.png"
+      }
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "AudioVideo",
+      "executableName": "youtube-music-mod",
+      "syncDesktopName": true,
+      "synopsis": "YouTube Music desktop player"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "YouTube Music Mod"
+    }
+  }
+}

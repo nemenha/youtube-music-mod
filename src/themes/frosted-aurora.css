@@ -1,0 +1,119 @@
+/* Translucent panels over a soft aurora */
+
+html:root {
+  --yt-music-bg: #0d1020;
+  --yt-music-surface: rgba(20, 24, 46, 0.55);
+  --yt-music-raised: rgba(32, 37, 68, 0.92);
+  --yt-music-text: #f2f4ff;
+  --yt-music-muted: #b4b9d8;
+  --yt-music-accent: #7ee7d6;
+  --yt-music-accent-2: #a8a4ff;
+  --yt-music-progress: linear-gradient(90deg, #7ee7d6, #a8a4ff 55%, #f08bd5);
+  --yt-music-background: radial-gradient(64rem 44rem at 7% -8%, rgba(126, 231, 214, .2), transparent 68%), radial-gradient(58rem 46rem at 96% 6%, rgba(168, 164, 255, .22), transparent 68%), radial-gradient(60rem 42rem at 52% 110%, rgba(240, 139, 213, .16), transparent 70%), linear-gradient(145deg, #0d1020, #11172c 58%, #211a36);
+  --yt-music-radius: 22px;
+  --yt-music-glow-a-position: 8% 2%;
+  --yt-music-glow-b-position: 96% 24%;
+  --yt-music-drift-speed: 28s;
+
+  --ytmusic-background: var(--yt-music-bg) !important;
+  --ytmusic-general-background-c: var(--yt-music-bg) !important;
+  --ytmusic-color-black3: var(--yt-music-bg) !important;
+  --ytmusic-color-black4: var(--yt-music-bg) !important;
+  --ytmusic-detail-header: var(--yt-music-bg) !important;
+  --yt-spec-base-background: var(--yt-music-bg) !important;
+  --yt-sys-color-baseline--base-background: var(--yt-music-bg) !important;
+  --dark-theme-background-color: var(--yt-music-bg) !important;
+  --ytmusic-nav-bar: var(--yt-music-surface) !important;
+  --ytmusic-player-bar-background: var(--yt-music-surface) !important;
+  --ytmusic-color-black2: var(--yt-music-surface) !important;
+  --ytmusic-footer-background: var(--yt-music-surface) !important;
+  --ytmusic-brand-background-solid: var(--yt-music-surface) !important;
+  --ytmusic-static-brand-black: var(--yt-music-surface) !important;
+  --ytmusic-color-black1: var(--yt-music-raised) !important;
+  --ytmusic-menu-popup-background: var(--yt-music-raised) !important;
+  --ytmusic-search-background: var(--yt-music-raised) !important;
+  --yt-spec-raised-background: var(--yt-music-raised) !important;
+  --yt-sys-color-baseline--raised-background: var(--yt-music-raised) !important;
+  --yt-sys-color-baseline--menu-background: var(--yt-music-raised) !important;
+  --paper-dialog-background-color: var(--yt-music-raised) !important;
+  --paper-toast-background-color: var(--yt-music-raised) !important;
+  --ytmusic-text-primary: var(--yt-music-text) !important;
+  --yt-spec-text-primary: var(--yt-music-text) !important;
+  --yt-sys-color-baseline--text-primary: var(--yt-music-text) !important;
+  --ytmusic-text-secondary: var(--yt-music-muted) !important;
+  --yt-spec-text-secondary: var(--yt-music-muted) !important;
+  --yt-sys-color-baseline--text-secondary: var(--yt-music-muted) !important;
+}
+
+html body,
+ytmusic-app,
+ytmusic-app-layout,
+ytmusic-player-page {
+  background: var(--yt-music-bg) !important;
+  color: var(--yt-music-text);
+}
+
+#nav-bar-background,
+#player-bar-background,
+ytmusic-player-bar,
+#guide-wrapper,
+#mini-guide-background {
+  background: var(--yt-music-surface) !important;
+  border-color: transparent !important;
+}
+
+.background-gradient {
+  background: none !important;
+}
+
+ytmusic-menu-popup-renderer,
+ytmusic-multi-page-menu-renderer {
+  background: var(--yt-music-raised) !important;
+  border-radius: var(--yt-music-radius) !important;
+}
+
+#progress-bar.ytmusic-player-bar {
+  --paper-slider-active-color: linear-gradient(to right, var(--yt-music-accent), var(--yt-music-accent-2)) !important;
+  --paper-slider-knob-color: var(--yt-music-accent-2) !important;
+  --paper-slider-knob-start-color: var(--yt-music-accent-2) !important;
+}
+
+ytmusic-chip-cloud-chip-renderer a {
+  border-radius: var(--yt-music-radius) !important;
+}
+
+ytmusic-chip-cloud-chip-renderer[is-selected] a {
+  background: var(--yt-music-accent) !important;
+  color: var(--yt-music-bg) !important;
+}
+
+::selection {
+  background: var(--yt-music-accent);
+  color: var(--yt-music-bg);
+}
+
+html body {
+  background:
+    radial-gradient(60vw 60vh at 12% 8%, #3b2f7a 0%, transparent 70%),
+    radial-gradient(55vw 55vh at 90% 25%, #0f5c63 0%, transparent 70%),
+    radial-gradient(60vw 50vh at 50% 105%, #5a2450 0%, transparent 70%),
+    #0d1020 !important;
+  background-attachment: fixed !important;
+}
+
+ytmusic-app,
+ytmusic-app-layout,
+ytmusic-player-page {
+  background: transparent !important;
+}
+
+#nav-bar-background,
+#player-bar-background,
+#guide-wrapper,
+#mini-guide-background {
+  backdrop-filter: blur(12px) saturate(125%) !important;
+}
+
+ytmusic-player-bar {
+  background: transparent !important;
+}

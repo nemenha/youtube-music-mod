@@ -1,0 +1,71 @@
+/* Deep evergreen, cranberry, and warm gold holiday palette. */
+
+html:root {
+  --yt-music-bg: #101712;
+  --yt-music-surface: rgba(18, 31, 24, .78);
+  --yt-music-raised: rgba(30, 43, 33, .94);
+  --yt-music-text: #f7f1e5;
+  --yt-music-muted: #c2c7b9;
+  --yt-music-accent: #e7656b;
+  --yt-music-accent-2: #54c88a;
+  --yt-music-accent-3: #e9c477;
+  --yt-music-progress: linear-gradient(90deg, #d84d59, #edc675 52%, #4cbd7f);
+  --yt-music-background:
+    radial-gradient(65rem 48rem at 4% -10%, rgba(189, 46, 62, .26), transparent 68%),
+    radial-gradient(60rem 46rem at 98% -2%, rgba(36, 121, 78, .28), transparent 68%),
+    radial-gradient(58rem 42rem at 54% 108%, rgba(220, 171, 83, .14), transparent 72%),
+    radial-gradient(42rem 36rem at 48% 48%, rgba(40, 78, 54, .15), transparent 72%),
+    linear-gradient(145deg, #101712 0%, #142019 48%, #171620 100%);
+
+  --ytmusic-background: var(--yt-music-bg) !important;
+  --ytmusic-general-background-c: var(--yt-music-bg) !important;
+  --ytmusic-color-black3: var(--yt-music-bg) !important;
+  --ytmusic-color-black4: var(--yt-music-bg) !important;
+  --ytmusic-detail-header: var(--yt-music-bg) !important;
+  --yt-spec-base-background: var(--yt-music-bg) !important;
+  --yt-sys-color-baseline--base-background: var(--yt-music-bg) !important;
+  --dark-theme-background-color: var(--yt-music-bg) !important;
+  --ytmusic-nav-bar: var(--yt-music-surface) !important;
+  --ytmusic-player-bar-background: var(--yt-music-surface) !important;
+  --ytmusic-color-black2: var(--yt-music-surface) !important;
+  --ytmusic-footer-background: var(--yt-music-surface) !important;
+  --ytmusic-brand-background-solid: var(--yt-music-surface) !important;
+  --ytmusic-static-brand-black: var(--yt-music-surface) !important;
+  --ytmusic-color-black1: var(--yt-music-raised) !important;
+  --ytmusic-menu-popup-background: var(--yt-music-raised) !important;
+  --ytmusic-search-background: var(--yt-music-raised) !important;
+  --yt-spec-raised-background: var(--yt-music-raised) !important;
+  --yt-sys-color-baseline--raised-background: var(--yt-music-raised) !important;
+  --yt-sys-color-baseline--menu-background: var(--yt-music-raised) !important;
+  --paper-dialog-background-color: var(--yt-music-raised) !important;
+  --paper-toast-background-color: var(--yt-music-raised) !important;
+  --ytmusic-text-primary: var(--yt-music-text) !important;
+  --yt-spec-text-primary: var(--yt-music-text) !important;
+  --yt-sys-color-baseline--text-primary: var(--yt-music-text) !important;
+  --ytmusic-text-secondary: var(--yt-music-muted) !important;
+  --yt-spec-text-secondary: var(--yt-music-muted) !important;
+  --yt-sys-color-baseline--text-secondary: var(--yt-music-muted) !important;
+}
+
+html body,
+ytmusic-app,
+ytmusic-app-layout,
+ytmusic-player-page {
+  color: var(--yt-music-text) !important;
+}
+
+#progress-bar.ytmusic-player-bar {
+  --paper-slider-active-color: var(--yt-music-progress) !important;
+  --paper-slider-knob-color: var(--yt-music-accent-3) !important;
+  --paper-slider-knob-start-color: var(--yt-music-accent-3) !important;
+}
+
+ytmusic-chip-cloud-chip-renderer[is-selected] a {
+  background: linear-gradient(110deg, #d84d59, #e7656b) !important;
+  color: #fff8ee !important;
+}
+
+::selection {
+  background: rgba(231, 101, 107, .72);
+  color: #fff8ee;
+}
