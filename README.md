@@ -11,6 +11,13 @@ An unofficial Windows and Linux desktop wrapper for the official [YouTube Music]
 - Ad and tracking filter lists
 - Linux desktop and application-menu shortcuts created on first launch
 
+## Install
+
+Download the Windows installer or Linux AppImage from the [GitHub Release](https://github.com/nemenha/youtube-music-mod/releases/tag/Release).
+
+- **Windows:** run `YouTube-Music-Mod-Setup.exe` and follow the installer.
+- **Linux:** make `YouTube-Music-Mod.AppImage` executable in its Properties, then open it. On first launch, it adds desktop and application-menu shortcuts.
+
 ## Use
 
 Open YouTube Music Mod and sign in through YouTube Music. Press **Ctrl+Shift+Y** to choose a theme, import a CSS file, or open the themes folder.
@@ -34,6 +41,10 @@ npm run dist:win
 ```
 
 Files are written to `dist/`. The Linux AppImage registers desktop and application-menu entries when launched. The Windows installer creates desktop and Start Menu shortcuts.
+
+## Automatic updates
+
+Packaged installs check for updates in the background after startup and periodically while open. Updates download silently and install when the app closes. Each push to `main` builds both installers and refreshes the GitHub Release with the update metadata.
 
 ## Discord Rich Presence
 

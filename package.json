@@ -2,20 +2,28 @@
   "name": "youtube-music-mod",
   "productName": "YouTube Music Mod",
   "desktopName": "youtube-music-mod",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An unofficial desktop wrapper for the official YouTube Music website.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nemenha/youtube-music-mod.git"
+  },
   "main": "src/main.js",
   "author": "YouTube Music Mod contributors",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:linux": "electron-builder --linux AppImage",
-    "dist:win": "electron-builder --win nsis",
+    "dist:linux": "electron-builder --linux AppImage --publish never",
+    "dist:win": "electron-builder --win nsis --publish never",
     "dist": "npm run dist:linux && npm run dist:win"
   },
   "dependencies": {
     "@ghostery/adblocker-electron": "^2.20.3",
-    "@xhayper/discord-rpc": "^1.5.1"
+    "@xhayper/discord-rpc": "^1.5.1",
+    "electron-updater": "^6.8.11"
+  },
+  "overrides": {
+    "semver": "7.8.6"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -40,7 +48,12 @@
       "buildResources": "build",
       "output": "dist"
     },
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/nemenha/youtube-music-mod/releases/download/Release/"
+    },
     "linux": {
+      "artifactName": "YouTube-Music-Mod.${ext}",
       "target": [
         {
           "target": "AppImage",
@@ -55,6 +68,7 @@
       "synopsis": "YouTube Music desktop player"
     },
     "win": {
+      "artifactName": "YouTube-Music-Mod-Setup.${ext}",
       "target": [
         {
           "target": "nsis",

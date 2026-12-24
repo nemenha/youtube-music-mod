@@ -4,6 +4,7 @@ const { pathToFileURL } = require('node:url');
 const { app, BrowserWindow, dialog, ipcMain, Menu, shell, session } = require('electron');
 const { ElectronBlocker } = require('@ghostery/adblocker-electron');
 const { DiscordPresence } = require('./discord-presence');
+const { autoUpdater } = require('electron-updater');
 const { getConfigPath, loadConfig } = require('./config');
 const { ThemeManager } = require('./theme-manager');
 
@@ -16,6 +17,7 @@ const ALLOWED_HOSTS = [
   'google.com',
   'googleusercontent.com',
 ];
+const AUTO_UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 let mainWindow = null;
 let splashWindow = null;
@@ -23,6 +25,7 @@ let presence = null;
 let themeManager = null;
 let adblockerReady = false;
 let themeMenuOpen = false;
+let updateCheckInProgress = false;
 
 function isAllowedSite(rawUrl) {
   try {
@@ -333,6 +336,37 @@ async function openThemesFolder() {
   }
 }
 
+async function checkForUpdates() {
+  if (updateCheckInProgress) return;
+  updateCheckInProgress = true;
+
+  try {
+    await autoUpdater.checkForUpdates();
+  } catch (error) {
+    console.warn(`Could not check for updates: ${error.message}`);
+  } finally {
+    updateCheckInProgress = false;
+  }
+}
+
+function startAutoUpdates() {
+  if (!app.isPackaged) return;
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.autoRunAppAfterInstall = true;
+  autoUpdater.crossOriginHeaders = () => [];
+  autoUpdater.on('error', (error) => {
+    console.warn(`Automatic update failed: ${error.message}`);
+  });
+  autoUpdater.on('update-downloaded', (update) => {
+    console.info(`Update ${update.version} is ready and will install when the app closes.`);
+  });
+
+  setTimeout(checkForUpdates, 15_000).unref();
+  setInterval(checkForUpdates, AUTO_UPDATE_CHECK_INTERVAL_MS).unref();
+}
+
 function cleanMetadata(value) {
   if (!value || typeof value !== 'object') return null;
 
@@ -382,6 +416,7 @@ async function boot() {
   presence.start();
 
   createMainWindow();
+  startAutoUpdates();
 }
 
 app.whenReady().then(boot).catch(async (error) => {
